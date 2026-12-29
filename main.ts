@@ -89,7 +89,7 @@ if (shotProblems.length > 0) {
 // builder produces it; this sidecar is only for humans opening /output.
 writeFileSync(
   join(out, 'entry-metadata.json'),
-  JSON.stringify({ ...ENTRY, builtAt: new Date().toISOString() }, null, 2) + '\n',
+  JSON.stringify({ ...ENTRY }, null, 2) + '\n',
 );
 console.log(`${ENTRY.title} by ${ENTRY.author}: game + ${ENTRY.screenshotsExpected} screenshots staged in ${out}`);
 
