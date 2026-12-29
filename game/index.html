@@ -10,7 +10,10 @@ h1{font-size:30px;letter-spacing:2px;font-weight:400}h1 b{color:#ffd166;font-wei
 #hud{width:1280px;max-width:100vw;display:flex;gap:10px;padding:6px 18px;font-family:Arial,sans-serif}
 .card{flex:1;background:rgba(10,32,52,.85);border:1px solid #2b5a7d;border-radius:10px;padding:7px 14px;display:flex;justify-content:space-between;align-items:center}
 .card .nm{font-size:13px;letter-spacing:2px}.card .sc{font-size:30px;font-weight:700}
-.red{color:#ff6b6b}.amb{color:#ffd166}.hammer{font-size:20px}
+.red{color:#ff6b6b}.amb{color:#ffd166}
+.hammer{font-size:12px;font-weight:700;letter-spacing:1px;color:#14232f;background:#ffd166;
+ border-radius:999px;padding:3px 10px;min-width:92px;text-align:center;visibility:hidden}
+.hammer.on{visibility:visible;box-shadow:0 0 12px rgba(255,209,102,.65)}
 #msg{flex:2.2;justify-content:center;font-size:15px;color:#ffe9b0;text-align:center}
 canvas{border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px #2b5a7d}
 #bar{width:1280px;max-width:100vw;display:flex;gap:14px;align-items:center;padding:8px 18px;font-family:Arial,sans-serif;font-size:13px;color:#cfe6f7}
@@ -57,8 +60,16 @@ let AC=null;function beep(f,d,type='sine',g=.05){try{AC=AC||new (window.AudioCon
 function clack(v){beep(180+Math.min(400,v*2),.09,'triangle',Math.min(.12,.02+v/900));}
 function say(t,hold=0){$('msg').textContent=t;msgTimer=hold;}
 function syncHud(){$('scoreR').textContent=scores[0];$('scoreA').textContent=scores[1];
- $('endinfo').textContent='END '+Math.min(end,4)+' / 4 · STONE '+(thrown[0]+thrown[1]+1)+' / 16';
- $('hamR').textContent=hammer===0?'🔨':'';$('hamA').textContent=hammer===1?'🔨':'';
+ $('endinfo').textContent='END '+Math.min(end,4)+' / 4 · STONE '+(thrown[0]+thrown[1]+1)+' / 16'
+  +' · YOU '+Math.max(0,8-thrown[0])+' LEFT · AURORA '+Math.max(0,8-thrown[1])+' LEFT';
+ // Hammer = last stone of the end, the big tactical edge: label it in
+ // words, not just an emoji, so a first-time player reads it instantly.
+ for(const [id,team] of [['hamR',0],['hamA',1]]){
+  const el=$(id),has=hammer===team;
+  el.textContent=has?'🔨 HAMMER':'';
+  el.className='hammer'+(has?' on':'');
+  el.title=has?'Last stone of this end':'';
+ }
  $('curlL').className=curlDir<0?'on':'';$('curlR').className=curlDir>0?'on':'';}
 function newMatch(){scores=[0,0];end=1;hammer=1;newEnd();}
 function newEnd(){stones=[];trail=[];thrown=[0,0];turn=1-hammer;state='aim';power=0;syncHud();
